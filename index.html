@@ -1,8 +1,8 @@
-<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鐘の迷宮 ｜ GUILD RPG LAB V001.4</title>
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鐘の迷宮 ｜ GUILD RPG LAB V001.5</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon192.png"><link rel="apple-touch-icon" href="./icon192.png"><meta name="theme-color" content="#14262e"><style>
 *{box-sizing:border-box}body{margin:auto;max-width:640px;padding:14px 14px 50px;background:radial-gradient(ellipse at top,#203336,#0a1219 550px);color:#ecede4;font:14px/1.55 system-ui}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}header{letter-spacing:2px;color:#efc786;font:bold 11px monospace;margin:6px 0 14px}h1,h2{font-family:serif;margin:6px 0;color:#f9dfab}h1{font-size:25px}h2{font-size:18px}section,details{background:#12212bef;border:1px solid #35454c;border-radius:12px;margin:10px 0;padding:12px}button,select,input{background:#203441;color:#edf3ee;border:1px solid #48606a;border-radius:8px;padding:10px 8px;font:inherit;min-width:0;max-width:100%;touch-action:manipulation}button{cursor:pointer}button:active,.on{background:#efc785;color:#19262b;border-color:#efc785;font-weight:bold}button:disabled{opacity:.42}nav button,.row>button{flex:1}small,summary,.dim{color:#aec2c7}summary{cursor:pointer}b{color:#f2ca87}i{color:#80dfc5;font-style:normal}p{margin:6px 0}progress{width:100%;height:8px;accent-color:#66cfb3;display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}.map{max-width:51%;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:164px}.map span{background:#263945;text-align:center;border-radius:3px;height:21px;color:#efca85}.map .wall{background:#0b141b}.map .me{background:#70ddc1;color:#152b31}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.pad button{padding:9px 10px}.log{max-height:185px;overflow:auto;font-size:13px}.log p{border-bottom:1px solid #263845;padding-bottom:4px}table{width:100%;font-size:12px;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:5px 2px;border-bottom:1px solid #31434a}th:first-child,td:first-child{text-align:left}label{display:block;font-size:12px;color:#b7cacc}label>*{display:block;width:100%;font-size:14px}a{color:#85dcc8}.meter{background:#344954;border-radius:4px;overflow:hidden;margin:4px 0}.meter div{height:6px;background:#e3bc79}.hero{display:grid;grid-template-columns:1.65fr 1fr 1fr;align-items:center;gap:5px;margin:5px 0;font-size:12px}.hero button{padding:6px}#warning{color:salmon}
-.story{font-size:13px;max-height:32vh;overflow:auto}.story b{display:block;margin:5px 0}details section{padding:6px}nav button{padding:10px 2px;font-size:13px;white-space:nowrap}td select{font-size:13px;padding:8px 3px}</style>
-<header><span>♢ GUILD CHRONICLE</span><span>RPG LAB / V001.4</span></header><nav id=n></nav><div id=warning></div><main id=m>起動中… この表示が続く場合は、プレビューを閉じて公開URLをChromeで開いてください。</main>
+.story{font-size:13px;max-height:32vh;overflow:auto}.story b{display:block;margin:5px 0}details section{padding:6px}nav button{padding:10px 2px;font-size:13px;white-space:nowrap}td select{font-size:13px;padding:8px 3px}.inn{background:linear-gradient(115deg,#37403b,#16222c);border-color:#937952}.inn button,textarea{width:100%}textarea{height:110px}.roster{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.roster button,.kit button{font-size:12px;padding:7px 2px}.kit{padding:9px;margin:6px 0}.kit .grid{margin-bottom:0}td select{max-width:100px}td{overflow-wrap:anywhere}</style>
+<header><span>♢ GUILD CHRONICLE</span><span>RPG LAB / V001.5</span></header><nav id=n></nav><div id=warning></div><main id=m>起動中… この表示が続く場合は、プレビューを閉じて公開URLをChromeで開いてください。</main>
 <footer style="font-size:12px;color:#aec2c7"><span id="state"></span> <button id="install" hidden>インストール</button></footer>
 <script type="text/javascript">
 window.addEventListener('error',e=>document.getElementById('warning').textContent='起動・操作エラー '+e.message+' (行 '+e.lineno+')');
@@ -16,7 +16,7 @@ else if('serviceWorker' in navigator&&isSecureContext){
 }else st.textContent='PWAの利用にはHTTPS対応ブラウザが必要です。';
 </script>
 <script>
-const $=id=>document.getElementById(id),copy=globalThis.structuredClone||((v)=>JSON.parse(JSON.stringify(v))),seq=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length,cap=(x,a,b)=>Math.min(b,Math.max(a,x)),pick=n=>Math.floor(Math.random()*n),B=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',select=(arr,v,fn,id='')=>'<select id="'+id+'" onchange="'+fn+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+x+'</option>').join('')+'</select>',table=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>',bar=p=>'<div class=meter><div style="width:'+cap(p,0,100)+'%"></div></div>'
+const $=id=>document.getElementById(id),copy=globalThis.structuredClone||((v)=>JSON.parse(JSON.stringify(v))),seq=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length,cap=(x,a,b)=>Math.min(b,Math.max(a,x)),pick=n=>Math.floor(Math.random()*n),B=(t,f,c='')=>'<button class="'+c+'" onclick="'+f.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+t+'</button>',select=(arr,v,fn,id='')=>'<select id="'+id+'" onchange="'+fn+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+x+'</option>').join('')+'</select>',table=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>',bar=p=>'<div class=meter><div style="width:'+cap(p,0,100)+'%"></div></div>'
 const names=['ガルド','ミナ','シオン','リゼ','ロイ','エダ'],jobs=['戦士','剣士','盗賊','学者','魔術師','僧侶'],skills=['盾撃','連斬','毒刃','看破','火球','治癒'],traits=['大物喰い','窮地の剣','剛腕','早駆け','魔力節約','鉄壁'],stats=['筋','体','器','敏','知','精','運'],enemies=['煤の鼠','墓守の骸','灰翼の獣','鎖の巨人','鐘喰らい'],acts=['作戦任せ','攻撃','主職技','防御','副職技'],modes=['地下迷宮','冒険者','分析室','記録','装備'],mods=['変更なし','潜在特性を無効','全員の武器＋3','全員の防具＋3','通常攻撃のみ','副職技を優先','熟練度をゼロ','個人設定を適用'],rnd=(s,t,i,k)=>{let x=(s+Math.imul(t,123457)+Math.imul(i,78901)+Math.imul(k,193939))|0;x=Math.imul(x^x>>>16,0x7feb352d);x=Math.imul(x^x>>>15,0x846ca68b);return ((x^x>>>16)>>>0)/4294967296}
 function hero(i){return {name:names[i],j:[0,2,4,5,1,3][i],sub:-1,base:seq(7).map(()=>9+pick(7)),tal:seq(7).map(()=>1+pick(4)),aff:pick(6),trait:pick(6),known:false,lv:1,xp:0,prof:seq(6).map(()=>0),w:0,d:0}}
 const stat=h=>h.base.map((x,i)=>x+Math.floor((h.lv-1)*(4+h.tal[i])/6)),hp=h=>18+stat(h)[1]*2+h.lv*3+(h.j==0?12:0),mp=h=>8+stat(h)[5]+h.lv*2,heal=h=>{h.h=hp(h);h.p=mp(h)},dist=(a,b)=>Math.min(Math.abs(a-b),6-Math.abs(a-b)),eff=(h,j)=>Math.min(100,100-15*dist(h.aff,j)+Math.max(...h.prof.map((v,i)=>dist(i,j)==1?Math.floor(v/5):0)))
@@ -25,9 +25,9 @@ let custom=[0,0,0,0,0];let g=init(),tab=0,idx=0,dice=null,report='',data=[],trac
 try{g=JSON.parse(localStorage.getItem(key))||g}catch(e){$('warning').textContent='保存を読み込めません。記録から書き出してください'}
 function save(){try{localStorage.setItem(key,JSON.stringify(g))}catch(e){$('warning').textContent='保存不可。記録からJSONを保存してください'}}
 const team=()=>g.team.slice(0,g.size),say=x=>{g.log.unshift(x);g.log.length=Math.min(60,g.log.length)},alive=a=>a.filter(h=>h.h>0)
-function fight(a,e,f,s,mod=0){let u=copy(a);u.forEach(h=>{h.dmg=h.hits=h.atk=h.taken=h.cure=h.used=h.proc=h.crit=0;h.cmd=0;if(mod==7&&h.name==names[custom[0]]){let [id,j,z,w,d]=custom;if(j)h.j=j-1;if(z)h.trait=z-1;h.w+=w;h.d+=d;heal(h)}if(mod==2)h.w+=3;if(mod==3)h.d+=3;if(mod==6)h.prof.fill(0)});let max=Math.round([46,92,160,235,320][e]*(1+.25*(f-1)));return {u,e,f,s,mod,max,h:max,t:0,log:[],events:[],end:'',weak:0,poison:0}}
+function fight(a,e,f,s,mod=0){let u=copy(a);u.forEach(h=>{h.dmg=h.hits=h.atk=h.taken=h.cure=h.used=h.proc=h.crit=0;h.cmd=0;if(mod==7&&h.name==names[custom[0]]){let [id,j,z,w,d]=custom;if(j)h.j=j-1;if(z)h.trait=z-1;h.w+=w;h.d+=d;heal(h)}if(mod==2)h.w+=3;if(mod==3)h.d+=3;if(mod==6)h.prof.fill(0)});let max=Math.round([50,103,180,265,360][e]*(1+.25*(f-1)));return {u,e,f,s,mod,max,h:max,t:0,log:[],events:[],end:'',weak:0,poison:0}}
 function turn(q){
-let {u,e,f,s,mod}=q,t=++q.t,r=(i,k)=>rnd(s,t,i,k),power=8+e*4+f*3,heavy=e>=2&&t%3==0,log=x=>q.log.unshift(t+'T　'+x),tr=(h,v)=>mod!=1&&h.trait==v
+let {u,e,f,s,mod}=q,t=++q.t,r=(i,k)=>rnd(s,t,i,k),power=(8+e*4+f*3)*1.06,heavy=e>=2&&t%3==0,log=x=>q.log.unshift(t+'T　'+x),tr=(h,v)=>mod!=1&&h.trait==v
 function event(h,action,target,value){q.events.push([t,h,action,target,value,q.h,sum(u.map(a=>a.h)),sum(u.map(a=>a.p))]);log(action=='回避'||action=='失敗'?target+'は'+h+'の攻撃をかわした！':action=='治癒'?h+'の治癒！ '+target+'のHPが'+value+'回復。':h+'の'+action+'！ '+target+'に'+value+'ダメージ。'+((target==enemies[e]?q.h===0:u.some(a=>a.name==target&&!a.h))?' '+target+'は倒れた！':''))}
 let order=seq(u.length+1).map(i=>[i,i==u.length?10+e+6*r(i,0):stat(u[i])[3]+6*r(i,0)+(tr(u[i],3)?6:0)]).sort((a,b)=>b[1]-a[1])
 u.forEach(h=>h.guard=h.cmd==3)
@@ -61,7 +61,7 @@ if(q.poison&&q.h&&alive(u).length){q.poison--;let z=Math.min(6,q.h);q.h-=z;event
 q.end=!q.h?'勝利':!alive(u).length?'全滅':t>=40?'時間切れ':''
 }
 function run(q){while(!q.end)turn(q);return q}
-const maps=[['#######','#..#..#','#.##.##','#.....#','###.#.#','#...#.#','#######'],['#######','#...#.#','###.#.#','#.....#','#.###.#','#...#.#','#######'],['#######','#.#...#','#.#.#.#','#...#.#','#.###.#','#...#.#','#######']],pos=()=>g.f+'-'+g.x+'-'+g.y,spot=(x,y)=>maps[g.f-1][y][x]=='#'?'#':x==5&&y==5?'門':x==5&&y==1?'秘':x==1&&y==5?'箱':x==1&&y==1?'宿':(x+y)%3==1?'敵':'·'
+const maps=[['#######','#..#..#','#.##.##','#.....#','###.#.#','#...#.#','#######'],['#######','#...#.#','###.#.#','#.....#','#.###.#','#...#.#','#######'],['#######','#.#...#','#.#.#.#','#...#.#','#.###.#','#...#.#','#######']],pos=()=>g.f+'-'+g.x+'-'+g.y,spot=(x,y)=>maps[g.f-1][y][x]=='#'?'#':x==5&&y==5?'門':x==5&&y==1?'秘':x==1&&y==5?'箱':x==1&&y==1?'入':(x+y)%3==1?'敵':'·'
 function settle(q){let old=g.team.map(h=>[h.lv,h.known]),gold=g.gold,bank=g.bank
 g.history.unshift([q.s,enemies[q.e],q.f,q.end,q.t,sum(q.u.map(h=>h.taken)),sum(q.u.map(h=>h.used))]);g.history.length=Math.min(g.history.length,150)
 q.u.forEach((v,i)=>{let h=g.team[i];h.h=v.h;h.p=v.p;if(v.proc&&!h.known&&q.s%3==0){h.known=true;say(h.name+' の特性判明　'+traits[h.trait])}
@@ -76,10 +76,10 @@ else if(q.end=='全滅')lose();else home()
 g.results.push(summary(q,old,g.gold-gold,g.bank-bank));g.show=true
 }
 function lose(){g.down='地下'+g.f+'階 ('+g.x+','+g.y+')';say('救助待ち。期限なし・装備保持')}
-function home(){g.traps={};g.f=g.x=g.y=1;g.team.forEach(heal);g.done={};say('宿で全回復。敵と宝箱が復活')}
+function home(){g.town=true;g.shrine=null;g.traps={};g.f=g.x=g.y=1;g.team.forEach(heal);g.done={};say('宿で全回復。敵と宝箱が復活')}
 function rescue(){g.gold=Math.floor(g.gold/2);g.down=null;home();draw()}
 function start(e,auto){if(!auto||!g.results)g.results=[];g.fight=fight(team(),e,g.f,++g.seed);g.origin=copy(g.fight);if(auto)settle(run(g.fight))}
-function step(dx,dy,auto=false){
+function step(dx,dy,auto=false){g.town=false;
 let x=g.x+dx,y=g.y+dy,c=spot(x,y);if(c=='#')return
 g.x=x;g.y=y;g.seen[pos()]=1
 if(!g.done[pos()]){
@@ -129,26 +129,29 @@ function storeLoot(n){
 }
 function transfer(k,i,j){
  if(!atInn()||i==j)return
- let source=i>=0?g.team[i][k]:g.bag[k][-i-1],to=g.team[j],old=to[k],from=i>=0?g.team[i]:null,calc=h=>(k=='w'?powerAtk(h):armor(h)).toFixed(1)
+ let source=i>=0?g.team[i][k]:g.bag[k][-i-1],to=g.team[j],old=to[k],from=i>=0?g.team[i]:null,calc=h=>(k=='w'?powerAtk(h):armor(h)).toFixed(0)
  let diff=(h,v)=>h.name+'　'+item(k,h[k])+' → '+item(k,v)+'\n'+(k=='w'?'攻撃力':'防御力')+' '+calc(h)+' → '+calc({...h,[k]:v})
  if(!confirm(diff(to,source)+(from?'\n\n'+diff(from,old):old?'\n元の装備は倉庫へ':'')+'\n\n変更しますか？')){draw();return}
  if(from)from[k]=old
  else{g.bag[k].splice(-i-1,1);if(old)g.bag[k].push(old)}
  to[k]=source;g.notice=to.name+' に '+item(k,source)+' を装備'+(from?'（'+from.name+' と交換）':'');say(g.notice);draw()
 }
-function inventory(){
- let ready=atInn()
- let s='<h1>装備・所持品</h1><small>'+(ready?'装備先を選ぶと交換前に能力差を確認できます。':'探索中は閲覧のみ。鑑定・交換は宿で行えます。')+'</small><p><i>'+(g.notice||'')+'</i></p><section><h2>未鑑定品　'+g.bank+'</h2>'+g.relics.map((r,n)=>'<div class=row><span>？ 遺物 #'+r.id+'　'+(r.f?'B'+r.f+'F ':'')+r.src+'</span>'+(ready?B('鑑定して保管','storeLoot('+n+')'):'')+'</div>').join('')+'</section><h2>装備者一覧</h2>'
- s+=table(['冒険者','武器','防具','攻','防'],g.team.map((h,i)=>[h.name+(i>=g.size?' 控':''),item('w',h.w),item('d',h.d),powerAtk(h).toFixed(1),armor(h).toFixed(1)]))
- for(let k of ['w','d']){
- let rows=[]
- function row(i,v){if(v)rows.push([item(k,v),i<0?'倉庫':names[i],ready?select(['渡す相手',...names],0,"if(+this.value)transfer('"+k+"',"+i+",+this.value-1)"):'—'])}
+let pane=0
+function town(){return '<section class=inn><small>ASHBELL　／　城下町</small><h1>灰鐘の街</h1><div class=row><b>旅籠・灯り木亭</b><i>'+g.gold+' G</i></div><p>帰還時に宿で無料回復。次の探索に備えよう。</p>'+B('地下迷宮へ出発','g.town=false;draw()','on')+'</section><div class=grid>'+B('冒険者・編成','tab=1;draw()')+B('装備と鑑定　'+g.bank+'個','tab=4;pane=0;draw()')+'</div><section><div class=row><b>遠征隊　'+g.size+'人</b><small>HP ／ MP</small></div>'+party(team())+'</section>'+logs(g.log.slice(0,3))}
+function roster(){return '<div class=roster>'+g.team.map((v,i)=>B(v.name+'　'+v.lv+'<br>'+jobs[v.j]+'・'+(i>=g.size?'控':rear(v)?'後':'前'),'idx='+i+';dice=null;draw()',idx===i?'on':'')).join('')+'</div>'}
+function armory(){
+ let s='<h1>装備・所持品</h1><div class=grid>'+['装備者','未鑑定 '+g.bank,'武器','防具'].map((v,i)=>B(v,'pane='+i+';draw()',pane===i?'on':'')).join('')+'</div><small>'+(atInn()?'武器・防具で渡す相手を選ぶと、変更前後の能力を確認できます。':'閲覧のみ。街に帰還すると交換できます。')+'</small><p><i>'+(g.notice||'')+'</i></p>'
+ if(!pane)return s+g.team.map((h,i)=>'<section class=kit><div class=row><b>'+h.name+'　'+jobs[h.j]+(i>=g.size?'（控）':'')+'</b>'+line(h)+'</div><div class=grid>'+B(item('w',h.w),'pane=2;draw()')+B(item('d',h.d),'pane=3;draw()')+'</div></section>').join('')
+ if(pane===1)return s+(g.bank?g.relics.map((r,n)=>'<section class=row>遺物 #'+r.id+'　'+(r.f?'B'+r.f+'F ':'')+r.src+(atInn()?B('鑑定して保管','storeLoot('+n+')'):'')+'</section>').join(''):'<section>未鑑定品はありません。</section>')
+ let k=pane===2?'w':'d',items=[]
+ function row(i,v){if(v)items.push([item(k,v),i<0?'倉庫':names[i],atInn()?select(['渡す相手',...names],0,"if(+this.value)transfer('"+k+"',"+i+",+this.value-1)"):'—'])}
  g.team.forEach((h,i)=>row(i,h[k]));g.bag[k].forEach((v,i)=>row(-i-1,v))
- s+='<section><h2>'+(k=='w'?'武器':'防具')+'　'+rows.length+'</h2>'+table(['品名','装備者','装備・交換'],rows)+'</section>'
- }
- return s
+ return s+'<section>'+table(['名称・補正','装備者','交換'],items)+'</section>'
 }
-function prepare(){
+function fieldReport(){return ['灰鐘の迷宮 V001.5 / 戦績（旧版分を含む場合あり）',...team().map(h=>h.name+' Lv'+h.lv+' '+jobs[h.j]+' '+line(h)+' '+item('w',h.w)+' '+item('d',h.d)),recordColumns.join(','),...g.history.map(r=>r.join(',')),'直近の戦闘',...(g.results||[]).flatMap(v=>[v.title+' '+v.end,...v.log.slice().reverse()])].join('\n')}
+async function copyReport(){let t=$('txt');t.hidden=false;t.value=fieldReport();t.select();try{await navigator.clipboard.writeText(t.value);$('msg').textContent='コピーしました。チャットに貼り付けてください。'}catch{$('msg').textContent='下のログを長押ししてコピーしてください。'}}
+async function shareReport(){let txt=fieldReport(),file=new File([txt],'GuildLog.txt',{type:'text/plain'});try{if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});else download(txt,file.name,file.type)}catch(e){if(e.name!='AbortError')download(txt,file.name,file.type)}}
+function prepare(){g.town??=atInn()&&!g.show&&!g.boxResult;
  if(!g.relics){g.serial=0;g.relics=seq(g.bank).map(()=>({id:++g.serial,f:0,src:'旧版'}))}
 
  if(!g.bag)g.bag={w:[3,2,1],d:[2,1,1]}
@@ -157,11 +160,12 @@ function prepare(){
 const rear=h=>h.back??names.indexOf(h.name)>=2
 function powerAtk(h,prof=h.prof[h.j]){return (stat(h)[0]*.85+4+h.w+prof*.1)*[1.25,1.15,1,.85,.7,.85][h.j]*(rear(h)?.65:1)}
 const armor=h=>h.d+stat(h)[1]*.22+(h.j==0?3:0)
-function item(k,v){return v?(k=='w'?'剣':'鎧')+' ＋'+v:'なし'}
+const titles={w:['旅人の剣','青銅の牙','衛兵の直剣','霧裂き','夜渡り','白銀の月','黎明の刃','灰鐘の剣','星喰い'],d:['旅人の服','革の胸当て','衛兵の鎧','青鉄の鎧','夜霧の衣','白銀の鎧','暁の甲冑','灰鐘の鎧','星守の鎧']}
+function item(k,v){return v?(titles[k][v-1]||(k=='w'?'古剣':'古鎧'))+' ＋'+v:'なし'}
 function equip(k,n){let h=g.team[idx],a=g.bag[k];if(!n)return;g.notice=null;let v=n==1?0:a.splice(n-2,1)[0];if(h[k])a.push(h[k]);h[k]=v;draw()}
 function gear(i){let h=g.team[i],{k,v}=identify(0);let old=h[k];if(v>old){if(old)g.bag[k].push(old);h[k]=v}else g.bag[k].push(v)
 g.notice=h.name+' 鑑定　'+item(k,v)+(v>old?' を装備':' を倉庫へ');say(g.notice);draw()}
-function line(h){return (rear(h)?'後列':'前列')+'　攻 '+powerAtk(h).toFixed(1)+'　防 '+armor(h).toFixed(1)}
+function line(h){return (rear(h)?'後列':'前列')+'　攻 '+powerAtk(h).toFixed(0)+'　防 '+armor(h).toFixed(0)}
 function outfitter(h,lock){
 return '<p><b>'+line(h)+'</b></p><div class=grid>'+['w','d'].map(k=>'<label>'+(k=='w'?'武器':'防具')+'　'+item(k,h[k])+(lock?'':select(['装備変更','外す',...g.bag[k].map(v=>item(k,v))],0,"equip('"+k+"',+this.value)"))+'</label>').join('')+'</div>'+(lock?'':B(rear(h)?'前列に移動':'後列に移動','moveRow()')+' <small>共有倉庫から選択</small>')+'<details><summary>攻撃・防御と隊列の効果</summary>攻は通常打撃の基準値。筋力・武器・主職熟練・職補正（'+Math.round([125,115,100,85,70,85][h.j])+'%）と隊列を反映。敵の硬さ、乱数、会心、特性で実ダメージは変動。防は被ダメージから引く値。<p>後列の打撃は65%、魔法・治癒は等倍。前列生存中、後列への単体攻撃は防御計算後に75%。全体強打は軽減対象外。</p></details>'+(g.notice?'<i>'+g.notice+'</i>':'')}
 function moveRow(){let h=g.team[idx];if(idx<g.size&&!rear(h)&&team().filter(v=>!rear(v)).length==1)return alert('前列を1人以上残してください');h.back=!h.back;draw()}
@@ -196,19 +200,19 @@ function battle(auto){let q=g.fight;auto?run(q):turn(q);if(q.end){g.results=[];s
 function dungeon(){let q=g.fight,c=spot(g.x,g.y),s='<div class=row><h1>灰鐘の迷宮</h1><b>B'+g.f+'F　'+g.gold+' G</b></div>'
 if(g.boxResult)return s+'<section><h2>宝箱の結果</h2><p>'+g.boxResult+'</p>'+B('確認','g.boxResult=null;draw()','on')+'</section>';if(g.show&&g.results?.length)return resultsPage();if(g.down)return s+'<section><h2>全滅　救助待ち</h2>'+g.down+'<p>救助費は所持金の半額。無一文でも救助可能。</p>'+B('救助を依頼','rescue()','on')+'</section>'
 if(q)return s+'<section><h2>'+enemies[q.e]+'　'+q.h+' / '+q.max+'</h2>'+bar(100*q.h/q.max)+'第'+(q.t+1)+'ターン　<b>'+(q.e>=2&&q.t%3==2?'全体強打の構え！':'')+'</b>'+q.u.map((h,i)=>'<div class=row><small>'+h.name+' HP'+h.h+' MP'+h.p+'<br>'+line(h)+'</small>'+(h.h?select(['任せる','攻撃',skills[h.j],'防御',h.sub<0?'副職なし':skills[h.sub]],h.cmd,'g.fight.u['+i+'].cmd=+this.value;save()'):'戦闘不能')+'</div>').join('')+'<div class=grid>'+B('1ターン実行','battle(false)','on')+B('決着まで自動','battle(true)')+B('撤退・帰還','retreat()')+'</div></section>'+story(q)
-let cells=''
+if(g.town)return town();let cells=''
 for(let y=0;y<7;y++)for(let x=0;x<7;x++){let k=g.f+'-'+x+'-'+y,v=spot(x,y),me=x==g.x&&y==g.y,vis=me||g.seen[k]||Math.abs(x-g.x)+Math.abs(y-g.y)<=1
-cells+='<span class="'+(me?'me':vis&&v=='#'?'wall':'')+'">'+(me?'◆':!vis?'':v=='#'?'':g.done[k]&&v!='門'?'·':v)+'</span>'}
-s+='<section><small>'+['石畳に、乾ききらない黒い足跡が続く。','天井の鎖が、風もないのに揺れている。','鼓動に合わせて、地の底で鐘が鳴る。'][g.f-1]+'</small><div class=row style="margin:10px 0"><div class=map>'+cells+'</div><div class=pad><span></span>'+B('↑','step(0,-1)')+'<span></span>'+B('←','step(-1,0)')+B('↓','step(0,1)')+B('→','step(1,0)')+'</div></div><small>◆ 現在地　門 階段　秘 強敵　箱 遺物</small><div class=grid>'
-if(c=='秘'&&!g.done[pos()])s+=B('鎖を調べる','start(3,false);draw()','on')
+cells+='<span class="'+(me?'me':vis&&v=='#'?'wall':'')+'">'+(me?'◆':!vis?'':v=='#'?'':g.done[k]&&v!='門'?'·':v=='秘'?'跡':v)+'</span>'}
+s+='<section><small>'+['石畳に、乾ききらない黒い足跡が続く。','天井の鎖が、風もないのに揺れている。','鼓動に合わせて、地の底で鐘が鳴る。'][g.f-1]+'</small><div class=row style="margin:10px 0"><div class=map>'+cells+'</div><div class=pad><span></span>'+B('↑','step(0,-1)')+'<span></span>'+B('←','step(-1,0)')+B('↓','step(0,1)')+B('→','step(1,0)')+'</div></div><small>◆ 現在地　門 階段　跡 封印　箱 遺物</small><div class=grid>'
+if(c=='秘'&&!g.done[pos()])s+=B('封印を調べる','g.shrine=pos();draw()')+(g.shrine===pos()?B('鎖の巨人に挑む','start(3,false);draw()','on'):'')
 if(c=='箱'&&!g.done[pos()])s+=trapUI()
 if(c=='門'&&g.done[pos()])s+=g.f<3?B('次の階へ','g.f++;g.x=g.y=1;draw()','on'):'<b>迷宮踏破</b>'
 else s+=B('この階を自動突破','skip()','on')
-s+=B('宿へ帰還・回復','home();draw()')+(g.clear?B('全階を簡易探索','skip(true)'):'')+'</div><small>自動は門へ最短移動。右上の強敵・左下の箱は手動で探索。</small></section><section>'+party(team())+(g.bank?'<b>未鑑定 '+g.bank+' 個</b>　宿で装備タブから鑑定':'')+'</section>'+logs(g.log)
+s+=B('街へ帰還・回復','home();draw()')+(g.clear?B('全階を簡易探索','skip(true)'):'')+'</div><small>自動は門へ最短移動。脇道の封印は手動で調査。</small></section><section>'+party(team())+(g.bank?'<b>未鑑定 '+g.bank+' 個</b>　宿で装備タブから鑑定':'')+'</section>'+logs(g.log)
 if(g.results?.length)s+=B('直近の戦闘結果','g.show=true;draw();scrollTo(0,0)');else if(g.last)s+='<details><summary>前戦の詳細</summary>'+logs(g.last.log)+'</details>';return s}
 function logs(a){return '<section class=log>'+a.map(x=>'<p>'+x+'</p>').join('')+'</section>'}
 function member(){let h=g.team[idx],lock=g.fight||g.down||g.x!=1||g.y!=1||g.f!=1
-return '<h1>冒険者手帳</h1>'+select(g.team.map((h,i)=>h.name+'　'+jobs[h.j]+(i>=g.size?'（控え）':'')),idx,'idx=+this.value;dice=null;draw()')+'<section><h2>'+h.name+'　Lv.'+h.lv+'</h2>経験 '+h.xp+' / '+h.lv*20+outfitter(h,lock)+table(['能力',...stats],[['初期',...h.base],['現在',...stat(h)],...(dice?[['候補',...dice]]:[])])+'<p>特性　'+(h.known?traits[h.trait]:'未判明')+'</p>'+(lock?'編成は帰還後に変更できます':('<div class=grid><label>主職'+select(jobs,h.j,'changeJob(+this.value)')+'</label><label>副職 '+(h.lv>=3?select(['なし',...jobs],h.sub+1,'setSub(+this.value-1)'):'Lv.3解放')+'</label></div>'+(h.lv==1&&!h.xp?B('初期値を振る','dice=seq(7).map(()=>8+pick(10));draw()')+(dice?B('候補に決定','g.team[idx].base=dice;heal(g.team[idx]);dice=null;draw()','on'):''):'')+(g.bank?B('鑑定・良品を装備','gear(idx)'):'')+'<p>前から出撃する人数 '+select([4,5,6],g.size-4,'g.size=4+Number(this.value);if(team().every(rear))g.team[0].back=false;draw()')+'</p>'))+'</section>'+table(['職業','技','熟練'],jobs.map((j,i)=>[j,skills[i],h.prof[i].toFixed(1)]))+'<section>盾撃は攻撃後に防御。毒刃は継続ダメージ、看破は後続の与ダメージ増加。治癒は生存者のうちHP割合が最低の仲間が対象。<p>勝利時に主職と副職が成長。隣接系統の修行歴が習得を助けます。転職しても熟練度は維持。</p></section>'}
+return '<h1>冒険者手帳</h1>'+roster()+'<section><h2>'+h.name+'　Lv.'+h.lv+'</h2><small>HP '+h.h+'/'+hp(h)+'　MP '+h.p+'/'+mp(h)+'　経験 '+h.xp+'/'+h.lv*20+'</small>'+bar(100*h.xp/(h.lv*20))+outfitter(h,lock)+table(['能力',...stats],[['初期',...h.base],['現在',...stat(h)],...(dice?[['候補',...dice]]:[])])+'<p>特性　'+(h.known?traits[h.trait]:'未判明')+'</p>'+(lock?'編成は帰還後に変更できます':('<div class=grid><label>主職'+select(jobs,h.j,'changeJob(+this.value)')+'</label><label>副職 '+(h.lv>=3?select(['なし',...jobs],h.sub+1,'setSub(+this.value-1)'):'Lv.3解放')+'</label></div>'+(h.lv==1&&!h.xp?B('初期値を振る','dice=seq(7).map(()=>8+pick(10));draw()')+(dice?B('候補に決定','g.team[idx].base=dice;heal(g.team[idx]);dice=null;draw()','on'):''):'')+(g.bank?B('鑑定・良品を装備','gear(idx)'):'')+'<p>前から出撃する人数 '+select([4,5,6],g.size-4,'g.size=4+Number(this.value);if(team().every(rear))g.team[0].back=false;draw()')+'</p>'))+'</section>'+table(['職業','技','熟練'],jobs.map((j,i)=>[j,skills[i],Math.floor(h.prof[i])]))+'<section>盾撃は攻撃後に防御。毒刃は継続ダメージ、看破は後続の与ダメージ増加。治癒は生存者のうちHP割合が最低の仲間が対象。<p>勝利時に主職と副職が成長。隣接系統の修行歴が習得を助けます。転職しても熟練度は維持。</p></section>'}
 function changeJob(j){let h=g.team[idx];h.j=j;if(h.sub==j)h.sub=-1;heal(h);draw()}
 function setSub(j){let h=g.team[idx];h.sub=j==h.j?-1:j;draw()}
 function growth(){let d=[['名前','Lv',...stats]];for(let h of g.team)for(let lv=1;lv<=99;lv++)d.push([h.name,lv,...stat({...h,lv})]);csv(d,'growth')}
@@ -238,11 +242,11 @@ $('results').innerHTML=report
 }
 function download(t,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function csv(d,k){download('\ufeff'+d.map(r=>r.join(',')).join('\r\n'),k+'.csv','text/csv;charset=utf-8')}
-function records(){return '<h1>遠征記録</h1><section>V001.4　直近150戦。自動保存はブラウザ・ファイルの場所に依存します。<div class=grid>'+B('戦績CSV','csv([head,...g.history],"history")')+B('保存JSON','download(JSON.stringify(g),"guild001.json","application/json")')+'</div><label>同版の自分のJSONから復元<input type=file accept=".json" onchange="loadSave(this)"></label><p>'+B('別の初期パーティで開始','reset()')+'</p></section>'+table(head,g.history)}
-let head=['種','敵','階','結果','T','被害','MP']
+function records(){return '<h1>遠征記録</h1><section><b>戦績と直近の戦闘経過</b><div class=grid>'+B('ログをコピー','copyReport()','on')+B('共有・TXT保存','shareReport()')+'</div><small id=msg></small><textarea id=txt readonly hidden></textarea></section><section>V001.5　直近150戦。自動保存はブラウザ・ファイルの場所に依存します。<div class=grid>'+B('戦績CSV','csv([recordColumns,...g.history],"history")')+B('保存JSON','download(JSON.stringify(g),"guild001.json","application/json")')+'</div><label>自分の保存JSONから復元<input type=file accept=".json" onchange="loadSave(this)"></label><p>'+B('別の初期パーティで開始','reset()')+'</p></section>'+table(recordColumns,g.history)}
+let recordColumns=['種','敵','階','結果','T','被害','MP']
 function reset(){if(confirm('今の記録を初期化しますか？')){g=init();tab=0;report='';draw()}}
 async function loadSave(el){let old=g;try{let t=await el.files[0].text();if(/[<>&]/.test(t))throw 0;let v=JSON.parse(t);if(v.team.length!=6||!v.team.every((h,i)=>h.name===names[i]&&h.base.length==7&&h.prof.length==6)||!Array.isArray(v.history)||!Array.isArray(v.log)||![4,5,6].includes(v.size))throw 0
-if(confirm('現在のデータを置き換えますか？')){g=v;tab=0;report='';draw()}}catch{g=old;alert('読込失敗。V001.4の保存ファイルをご確認ください');draw()}}
-function draw(){prepare();if(tab!=1)dice=null;$('n').innerHTML=modes.map((x,i)=>B(x,'tab='+i+';draw()',tab==i?'on':'')).join('');$('m').innerHTML=[dungeon,member,lab,records,inventory][tab]();if(typeof document.querySelectorAll=='function')document.querySelectorAll('.story').forEach(el=>el.scrollTop=el.scrollHeight);save()}
+if(confirm('現在のデータを置き換えますか？')){g=v;tab=0;report='';draw()}}catch{g=old;alert('読込失敗。V001.5の保存ファイルをご確認ください');draw()}}
+function draw(){prepare();if(tab!=1)dice=null;$('n').innerHTML=modes.map((x,i)=>B(!i&&g.town?'街':x,'tab='+i+';draw()',tab==i?'on':'')).join('');$('m').innerHTML=[dungeon,member,lab,records,armory][tab]();if(typeof document.querySelectorAll=='function')document.querySelectorAll('.story').forEach(el=>el.scrollTop=el.scrollHeight);save()}
 draw()
 </script></html>
