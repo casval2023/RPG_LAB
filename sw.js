@@ -1,24 +1,4 @@
-const base=self.registration.scope, prefix='ashbell:'+base+':',version=prefix+'001.3';
-const files=['index.html','manifest.webmanifest','icon192.png','icon512.png','maskable.png'].map(x=>new URL(x,base).href);
-self.addEventListener('install',e=>e.waitUntil((async()=>{
- const c=await caches.open(version);
- await c.addAll(files.map(x=>new Request(x,{cache:'reload'})));
- await self.skipWaiting();
-})()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==version)await caches.delete(k);
- await self.clients.claim();
-})()));
-self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET')return;
- let url=e.request.url.split('?')[0];if(url===base)url=files[0];
- if(!files.includes(url))return;
- e.respondWith((async()=>{
- const c=await caches.open(version);
- try{
- const r=await fetch(url,{cache:'no-cache'});
- if(r.ok&&!r.redirected){try{await c.put(url,r.clone())}catch{}return r}
- return await c.match(url)||r
- }catch{return await c.match(url)||Response.error()}
- })());
-});
+const name='wc-v0032-r1-'+self.registration.scope
+self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','./index.html','./game.js','./economy.js','./core.js','./manifest.webmanifest','./icon.svg','./earth.webp','./jp.webp','./atlas.webp'])).then(()=>self.skipWaiting()))
+self.onactivate=e=>e.waitUntil(self.clients.claim())
+self.onfetch=e=>{if(e.request.method==='GET')e.respondWith(caches.open(name).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))}

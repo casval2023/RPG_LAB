@@ -1,14 +1,28 @@
-const assert=require('assert'),fs=require('fs'),els={},document={getElementById:id=>els[id]??={}},localStorage={getItem(){},setItem(){}}
-eval(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]+`
-let hh=copy(g.team[0]);hh.j=0;hh.back=false;let initial=powerAtk(hh);hh.back=true;assert(Math.abs(powerAtk(hh)/initial-.65)<.0001);hh.back=false;hh.j=4;assert(powerAtk(hh)<initial)
-let t=copy(g.team[0]);t.back=false;t.j=4;t.trait=4
-let q1=fight([t],4,3,52);q1.u[0].cmd=2;let q2=copy(q1);q2.u[0].back=true;turn(q1);turn(q2);assert(q1.h===q2.h && q1.h<q1.max)
-let x=copy(g);delete g.bag;g.team.forEach(h=>delete h.back);g.team[0].w=7;draw();assert(g.team[0].w===7&&g.team[2].back);g=x;draw()
-for(tab=0;tab<4;tab++)draw()
-tab=2;draw();test();console.log(data.length,data[0].length,data[1].length,report.slice(0,140))
-conf[4]=7;custom=[1,1,3,3,3];test();assert(data[502][10]==jobs[0]);conf[4]=0;test();assert(report.includes('勝率差 0.0'))
-tab=0;step(0,1);step(0,1);assert(g.fight);battle(false);if(g.fight)battle(true)
-home();g.team.forEach(h=>{h.lv=50;heal(h)});skip(true);assert(g.clear);g=init();g.size=4;g.team.forEach(h=>h.h=0);start(4,true);assert(g.down);rescue();assert(!g.down)
-for(let i=0;i<6;i++){idx=i;member()}
-for(let i=0;i<3;i++){g=init();skip(true);console.log(g.last.end,g.f,g.history.length)}
-`)
+const {nodes,cities,edges,distances,routes,dx}=require('./core.js'),ok=require('node:assert/strict')
+let count=0
+for(let id in nodes){
+ok.equal(Object.keys(distances(id)).length,Object.keys(nodes).length)
+for(let n=1;n<=6;n++){
+let m=routes(id,n);ok(m.size)
+for(let [to,paths] of m)for(let p of paths){count++;ok.equal(p.length,n+1);ok.equal(p.at(-1),to)
+for(let i=1;i<p.length;i++){let prev=nodes[p[i-1]];ok(prev.links.includes(p[i]));if(i>=2&&prev.links.length>1)ok.notEqual(p[i],p[i-2])}
+}}}
+ok(routes('東京',4).has('大阪'));ok(!routes('東京',3).has('大阪'));ok(routes('青森',2).has('函館')); ok(routes('札幌',4).has('稚内')); ok.equal(dx(-350),10); console.log(cities.length,Object.keys(nodes).length,count)
+const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path')
+const {zone,nextCity,prizes,drawFactor,local}=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'economy.js'),'utf8')+'\n;({zone,nextCity,prizes,drawFactor,local})',{cities,nodes})
+for(const city of cities){
+ ok(zone[city])
+ const hist=[...cities.filter(c=>c!==city).slice(0,3),cities.find(c=>c!==city&&zone[c]===zone[city]),city]
+ const id=nextCity(hist,distances(city));ok(!hist.includes(id));ok.notEqual(zone[city],zone[id])
+}
+for(let n=1;n<=12;n++){
+ for(const loss of [false,true]){
+  const a=prizes(n,loss,'シドニー'),b=prizes((n-1+6)%12+1,loss,'東京')
+  ok.deepEqual([...a],[...b])
+ }
+}
+ok.equal(Math.min(...prizes(10,true,'東京')),-4000)
+ok.equal(Math.max(...prizes(10,false,'シドニー')),2000)
+ok.equal(Math.min(...prizes(10+99*12,true,'東京')),-400000)
+ok.equal(drawFactor(true,.019),5);ok.equal(drawFactor(true,.02),2);ok.equal(drawFactor(true,.1),1)
+console.log('destination and season checks OK')
