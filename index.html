@@ -1,51 +1,197 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102636"><title>WORLD CHRONICLE V003.2</title>
-<link rel="manifest" href="manifest.webmanifest">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#205777;color:white;font:bold 14px system-ui,sans-serif;overflow:hidden;user-select:none}canvas{width:100%;height:100dvh;display:block;touch-action:none}button,select,.box,dialog{font:inherit;color:white;background:#0d2539f5;border:1px solid #dbbe80;border-radius:13px;padding:10px 14px;box-shadow:0 3px 9px #08172a55}button{cursor:pointer;min-height:41px}button:active{filter:brightness(1.35)}header,footer{display:flex;position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));gap:7px;align-items:center;justify-content:space-between;pointer-events:none}header{top:9px;align-items:start}footer{bottom:max(12px,env(safe-area-inset-bottom));align-items:end}header>*,footer>*{pointer-events:auto}small{font:bold 10px system-ui;letter-spacing:.09em;color:#eed399;display:block}#pin,#goal{padding:6px 12px}#goal{max-width:48vw;color:#ffe5a3}#help{background:#102333;padding:3px 8px 4px;line-height:1;font-size:11px}i{display:inline-block;width:44px;height:44px;background-image:url(atlas.webp);background-size:400% 400%;background-position:66.667% 100%;vertical-align:middle}i+i,.rei{background-position:100% 100%}#help i+i{margin-left:-10px}#dock{display:flex;gap:6px;align-items:center;position:relative}#action,#apply,.gold{background:linear-gradient(#ffe7a7,#e8aa4c);color:#22202a;border:2px solid #fff1bf}#action{font-size:16px;min-height:51px;padding:5px 16px;border-radius:26px}#menu{border-radius:50%;width:45px;height:45px;padding:0;font-size:21px}#fan{position:absolute;right:0;bottom:0;pointer-events:none}#fan button{white-space:nowrap;position:absolute;pointer-events:auto}#fan button:nth-child(1){bottom:58px;right:0}#fan button:nth-child(2){right:11px;bottom:109px}#fan button:nth-child(3){right:89px;bottom:91px}#fan button:nth-child(4){right:143px;bottom:45px}#fan button:nth-child(5){right:98px;bottom:44px}#tip,#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:13px;text-align:center;pointer-events:none;max-width:50vw;background:#092435e6;border-radius:12px;padding:7px 13px;font-size:13px}#toast{bottom:auto;top:22%;background:#112635f5;color:#ffe69d;font-size:16px}#toast:empty,#tip:empty,[hidden]{display:none!important}#roll{position:fixed;inset:0;display:grid;place-items:center;perspective:520px;background:#0d223742}#cube{width:82px;height:82px;transform-style:preserve-3d}#cube span{position:absolute;inset:0;background:linear-gradient(140deg,#fffffc,#ecdcbf);border:2px solid #b09266;border-radius:13px;color:#19283a;font:76px/78px sans-serif;text-align:center;backface-visibility:hidden}#cube span:first-child{color:#c43621}dialog{padding:17px;width:min(445px,94vw);max-height:90dvh;overflow:auto;background:#10293e;line-height:1.65}dialog::backdrop{background:#00142388}nav,label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}nav{position:sticky;top:-17px;background:#10293e;z-index:2;color:#ffe3a8;font-size:17px}select{max-width:64%;padding:7px}dialog button{margin:3px}p{font-weight:500}.item{width:97%;text-align:left}b{color:#ffdd8a}#body small{font-size:12px}#body i{width:72px;height:72px}#body p:has(i){min-height:74px}p i{float:left;margin-right:9px}#hint{color:#ffd588}body.busy header,body.busy footer{display:none}
-@media(max-width:700px){header,footer{font-size:12px}button{padding:8px}#tip{bottom:82px;max-width:92vw;width:max-content}#toast{max-width:94vw;width:max-content}#pin,#goal{padding:6px}#pin small{font-size:9px}#action{font-size:14px;padding:5px 11px}#dock{gap:3px}#help i{width:34px;height:34px}}
-@media(max-width:440px){header{flex-wrap:wrap}#goal{max-width:55vw}#time{position:absolute;top:54px;font-size:11px;left:0;padding:4px 8px}#help{padding:3px}#help i+i{display:none}}
-#time{font-size:13px;padding:7px 10px}strong,.award,#time small{color:#ffda85}.trade{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid #ffffff26;padding:4px 0;line-height:1.4}.trade small,.award{display:block;font-size:12px}.trade button{padding:9px 6px;min-width:122px;background:#f9cf7b;color:#13283a;font-size:13px}.trade button:disabled{background:#375167;color:#c1ced6;border-color:#718597}section{padding:10px 0;border-top:1px solid #ffffff30}section.bonus{text-align:center;padding:18px 0}.bonus strong{font-size:26px}#close{font-size:14px;padding:8px 11px}nav{display:flex;justify-content:space-between;align-items:center}#time small{display:block}
-.wheel{text-align:center}.reel{position:relative;margin:12px auto;overflow:hidden;height:108px;width:92%;border:1px solid var(--hue);border-radius:18px;background:#071a2c;box-shadow:0 0 20px #031220 inset}
-.reel:before,.reel:after{position:absolute;inset:0;content:"";z-index:1;background:linear-gradient(#061522 0%,transparent 33%,transparent 67%,#061522)}
-.reel:after{inset:28px 0;border-block:2px solid var(--hue);background:#ffffff0b}
-#strip{color:var(--hue);font-size:26px;font-weight:900;line-height:52px;font-variant-numeric:tabular-nums;will-change:transform}
-#halt,.gold{background:#ffda88;color:#112a40}#halt{width:90%;font-size:17px}
-.risk{color:#ffb39b}.guard{color:#9ae5ba}
-.bar{display:flex;gap:4px;justify-content:space-between;align-items:center}.bar button,.trade button{padding:8px;margin:2px;font-size:13px}.bar button{flex:1}
-.trade{padding:3px 0}.trade small{color:#bfd8eb}.trade button{min-height:38px}
-.flash{background:linear-gradient(90deg,#173f4c,#6f5524);color:#ffe7ad;text-align:center;padding:6px;border-radius:7px;animation:sun .6s ease-out}
-@keyframes sun{from{box-shadow:0 0 25px #ffcc66;transform:scale(.95)}to{transform:none}}
-#body .sale{display:block;text-align:left;width:98%;margin-block:6px}
-.sale small{display:block}.sale[aria-pressed=true]{background:#285569;outline:2px solid #ffd477}
-.stick{position:sticky;top:35px;background:#10293e;z-index:1;padding:6px 0}
-@media(max-height:450px){dialog{padding:10px 14px;max-height:95dvh;width:min(540px,95vw)}nav{top:-10px}#close{padding:6px 10px}.trade{font-size:13px}}
-#fest{position:fixed;inset:0;display:grid;place-items:center;z-index:99;background:radial-gradient(ellipse at 50% 85%,#ffda7438,#03213c75 55%,#001224be);cursor:pointer;overflow:hidden}
-.ticket{position:relative;isolation:isolate;text-align:center;width:min(90vw,590px);padding:clamp(12px,5vh,30px) 10px 16px;border:1px solid #f1d59a;border-radius:16px;outline:1px solid #fce4b09c;outline-offset:-6px;background:radial-gradient(ellipse at top,#245b73f7,#102a44fa 68%);box-shadow:0 10px 46px #061628aa;animation:welcome .38s ease-out}
-@keyframes welcome{from{opacity:0;transform:translateY(25px) scale(.8)}}
-.badge{height:min(24vh,120px);aspect-ratio:1;margin:-11vh auto 2px;background-size:400% 400%;filter:drop-shadow(0 5px 6px #081921aa)}
-.caps,.bypass{color:#ffe8b1;letter-spacing:.14em;font-size:clamp(10px,2vw,13px)}
-.cityName{font-size:clamp(22px,min(7vw,12vh),52px);line-height:1.4;font-family:serif;color:#ffdf87;text-shadow:0 3px #6b3610,0 0 28px #ffd06a44}
-.greet{margin:2px 0 9px;font-size:clamp(12px,2vw,16px)}
-.prize{margin:auto;width:94%;padding:7px;border-top:1px solid #ffe4ab88;color:#ffdf87;font-size:clamp(14px,4vh,21px)}
-.bypass{position:absolute;bottom:4vh}
-.burst{position:absolute;inset:0;overflow:hidden}
-.burst b{position:absolute;top:-20px;width:7px;height:14px;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(6vw,110vh) rotate(540deg) rotateX(360deg)}}
-.drawCard{align-items:end!important;padding-bottom:10vh}
-.drawCard .ticket{width:min(540px,91vw);padding:12px}
-.drawCard .badge{display:none}
-.drawCard .cityName{font-size:clamp(20px,6vw,34px)}
-.drawCard .prize:empty{display:none}
-#body .bar button:disabled{opacity:.5}
-.multiplier{font-weight:900;color:#ffcb71;padding:3px;text-align:center;background:#071a2c;animation:welcome .3s ease-out}
-#close{white-space:nowrap}
-@media(max-height:420px){.trade{padding:1px 0}.trade button{min-height:34px;padding:5px}.bar button{padding:7px 2px}.ticket{margin-top:16px}.drawCard .ticket{margin-top:0}}
-</style>
-<canvas></canvas>
-<header><button id="pin"></button><button id="goal"></button><button id="time"></button></header>
-<div id="tip"></div><div id="toast"></div>
-<footer><button id="help"><i></i><i></i><br>作戦会議</button><div id="dock"><div hidden id="fan"><button id="config">設定</button><button id="world">世界地図</button><button id="japan">日本</button><button id="minus">－</button><button id="plus">＋</button></div><button hidden id="options">候補</button><button hidden id="alt"></button><button id="action"></button><button id="menu" aria-label="メニュー">☰</button></div></footer>
-<div id="roll" hidden><div id="cube"></div></div>
-<dialog><nav><span id="title"></span><button id="close">閉じる</button></nav><div id="body"></div></dialog>
-<script src="core.js"></script><script src="economy.js"></script><script src="game.js"></script>
-<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js')</script></html>
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鐘の迷宮 ｜ GUILD RPG LAB V001.3</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon192.png"><link rel="apple-touch-icon" href="./icon192.png"><meta name="theme-color" content="#14262e"><style>
+*{box-sizing:border-box}body{margin:auto;max-width:640px;padding:14px 14px 50px;background:radial-gradient(ellipse at top,#203336,#0a1219 550px);color:#ecede4;font:14px/1.55 system-ui}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}header{letter-spacing:2px;color:#efc786;font:bold 11px monospace;margin:6px 0 14px}h1,h2{font-family:serif;margin:6px 0;color:#f9dfab}h1{font-size:25px}h2{font-size:18px}section,details{background:#12212bef;border:1px solid #35454c;border-radius:12px;margin:10px 0;padding:12px}button,select,input{background:#203441;color:#edf3ee;border:1px solid #48606a;border-radius:8px;padding:10px 8px;font:inherit;min-width:0;max-width:100%;touch-action:manipulation}button{cursor:pointer}button:active,.on{background:#efc785;color:#19262b;border-color:#efc785;font-weight:bold}button:disabled{opacity:.42}nav button,.row>button{flex:1}small,summary,.dim{color:#aec2c7}summary{cursor:pointer}b{color:#f2ca87}i{color:#80dfc5;font-style:normal}p{margin:6px 0}progress{width:100%;height:8px;accent-color:#66cfb3;display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}.map{max-width:51%;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:164px}.map span{background:#263945;text-align:center;border-radius:3px;height:21px;color:#efca85}.map .wall{background:#0b141b}.map .me{background:#70ddc1;color:#152b31}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.pad button{padding:9px 10px}.log{max-height:185px;overflow:auto;font-size:13px}.log p{border-bottom:1px solid #263845;padding-bottom:4px}table{width:100%;font-size:12px;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:5px 2px;border-bottom:1px solid #31434a}th:first-child,td:first-child{text-align:left}label{display:block;font-size:12px;color:#b7cacc}label>*{display:block;width:100%;font-size:14px}a{color:#85dcc8}.meter{background:#344954;border-radius:4px;overflow:hidden;margin:4px 0}.meter div{height:6px;background:#e3bc79}.hero{display:grid;grid-template-columns:1.65fr 1fr 1fr;align-items:center;gap:5px;margin:5px 0;font-size:12px}.hero button{padding:6px}#warning{color:salmon}
+.story{font-size:13px;max-height:32vh;overflow:auto}.story b{display:block;margin:5px 0}details section{padding:6px}</style>
+<header><span>♢ GUILD CHRONICLE</span><span>RPG LAB / V001.3</span></header><nav id=n></nav><div id=warning></div><main id=m>起動中… この表示が続く場合は、プレビューを閉じて公開URLをChromeで開いてください。</main>
+<footer style="font-size:12px;color:#aec2c7"><span id="state"></span> <button id="install" hidden>インストール</button></footer>
+<script type="text/javascript">
+window.addEventListener('error',e=>document.getElementById('warning').textContent='起動・操作エラー '+e.message+' (行 '+e.lineno+')');
+const st=document.getElementById('state'),ib=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ib.hidden=false;ib.onclick=()=>{ib.hidden=true;e.prompt()}});
+window.addEventListener('appinstalled',()=>ib.hidden=true);
+if(location.protocol==='file:')st.textContent='単体起動中。PWAは公開URLからご利用ください。';
+else if('serviceWorker' in navigator&&isSecureContext){
+ st.textContent='オフライン準備中…';
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>st.textContent='✓ オフライン準備完了').catch(()=>st.textContent='オフライン準備失敗。公開ファイルを確認してください。')
+}else st.textContent='PWAの利用にはHTTPS対応ブラウザが必要です。';
+</script>
+<script>
+const $=id=>document.getElementById(id),copy=globalThis.structuredClone||((v)=>JSON.parse(JSON.stringify(v))),seq=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length,cap=(x,a,b)=>Math.min(b,Math.max(a,x)),pick=n=>Math.floor(Math.random()*n),B=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',select=(arr,v,fn,id='')=>'<select id="'+id+'" onchange="'+fn+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+x+'</option>').join('')+'</select>',table=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>',bar=p=>'<div class=meter><div style="width:'+cap(p,0,100)+'%"></div></div>'
+const names=['ガルド','ミナ','シオン','リゼ','ロイ','エダ'],jobs=['戦士','剣士','盗賊','学者','魔術師','僧侶'],skills=['盾撃','連斬','毒刃','看破','火球','治癒'],traits=['大物喰い','窮地の剣','剛腕','早駆け','魔力節約','鉄壁'],stats=['筋','体','器','敏','知','精','運'],enemies=['煤の鼠','墓守の骸','灰翼の獣','鎖の巨人','鐘喰らい'],acts=['作戦任せ','攻撃','主職技','防御','副職技'],modes=['地下迷宮','冒険者','分析室','記録'],mods=['変更なし','潜在特性を無効','全員の武器＋3','全員の防具＋3','通常攻撃のみ','副職技を優先','熟練度をゼロ','個人設定を適用'],rnd=(s,t,i,k)=>{let x=(s+Math.imul(t,123457)+Math.imul(i,78901)+Math.imul(k,193939))|0;x=Math.imul(x^x>>>16,0x7feb352d);x=Math.imul(x^x>>>15,0x846ca68b);return ((x^x>>>16)>>>0)/4294967296}
+function hero(i){return {name:names[i],j:[0,2,4,5,1,3][i],sub:-1,base:seq(7).map(()=>9+pick(7)),tal:seq(7).map(()=>1+pick(4)),aff:pick(6),trait:pick(6),known:false,lv:1,xp:0,prof:seq(6).map(()=>0),w:0,d:0}}
+const stat=h=>h.base.map((x,i)=>x+Math.floor((h.lv-1)*(4+h.tal[i])/6)),hp=h=>18+stat(h)[1]*2+h.lv*3+(h.j==0?12:0),mp=h=>8+stat(h)[5]+h.lv*2,heal=h=>{h.h=hp(h);h.p=mp(h)},dist=(a,b)=>Math.min(Math.abs(a-b),6-Math.abs(a-b)),eff=(h,j)=>Math.min(100,100-15*dist(h.aff,j)+Math.max(...h.prof.map((v,i)=>dist(i,j)==1?Math.floor(v/5):0)))
+function init(){let team=seq(6).map(hero);team.forEach(heal);return {team,size:5,f:1,x:1,y:1,seen:{},done:{},map:{},gold:0,log:['灰鐘の音を頼りに、地下三階の番人を倒せ。'],history:[],fight:null,seed:100,down:null,bank:0}}
+let custom=[0,0,0,0,0];let g=init(),tab=0,idx=0,dice=null,report='',data=[],trace=[],conf=[3,1,100,42,1,5,0],key='ashBell001'
+try{g=JSON.parse(localStorage.getItem(key))||g}catch(e){$('warning').textContent='保存を読み込めません。記録から書き出してください'}
+function save(){try{localStorage.setItem(key,JSON.stringify(g))}catch(e){$('warning').textContent='保存不可。記録からJSONを保存してください'}}
+const team=()=>g.team.slice(0,g.size),say=x=>{g.log.unshift(x);g.log.length=Math.min(60,g.log.length)},alive=a=>a.filter(h=>h.h>0)
+function fight(a,e,f,s,mod=0){let u=copy(a);u.forEach(h=>{h.dmg=h.hits=h.atk=h.taken=h.cure=h.used=h.proc=h.crit=0;h.cmd=0;if(mod==7&&h.name==names[custom[0]]){let [id,j,z,w,d]=custom;if(j)h.j=j-1;if(z)h.trait=z-1;h.w+=w;h.d+=d;heal(h)}if(mod==2)h.w+=3;if(mod==3)h.d+=3;if(mod==6)h.prof.fill(0)});let max=Math.round([46,92,160,235,320][e]*(1+.25*(f-1)));return {u,e,f,s,mod,max,h:max,t:0,log:[],events:[],end:'',weak:0,poison:0}}
+function turn(q){
+let {u,e,f,s,mod}=q,t=++q.t,r=(i,k)=>rnd(s,t,i,k),power=8+e*4+f*3,heavy=e>=2&&t%3==0,log=x=>q.log.unshift(t+'T　'+x),tr=(h,v)=>mod!=1&&h.trait==v
+function event(h,action,target,value){q.events.push([t,h,action,target,value,q.h,sum(u.map(a=>a.h)),sum(u.map(a=>a.p))]);log(action=='回避'||action=='失敗'?target+'は'+h+'の攻撃をかわした！':action=='治癒'?h+'の治癒！ '+target+'のHPが'+value+'回復。':h+'の'+action+'！ '+target+'に'+value+'ダメージ。'+((target==enemies[e]?q.h===0:u.some(a=>a.name==target&&!a.h))?' '+target+'は倒れた！':''))}
+let order=seq(u.length+1).map(i=>[i,i==u.length?10+e+6*r(i,0):stat(u[i])[3]+6*r(i,0)+(tr(u[i],3)?6:0)]).sort((a,b)=>b[1]-a[1])
+u.forEach(h=>h.guard=h.cmd==3)
+for(let [i] of order){
+if(!q.h||!alive(u).length)break
+if(i==u.length){
+let a=alive(u),v=a[Math.floor(r(8,0)*a.length)]
+for(let h of heavy?a:[v]){
+let k=u.indexOf(h),d=stat(h),z=Math.max(1,Math.round((power*(.86+.32*r(k,5))*(heavy?1.18:1)-armor(h))*(!heavy&&rear(h)&&a.some(v=>!rear(v))?.75:1)*(h.guard?.25:1)*(tr(h,5)?.77:1)))
+if(r(k,6)<Math.min(.32,d[3]/160))z=0
+if(tr(h,5)&&z)h.proc++
+z=Math.min(z,h.h);h.h-=z;h.taken+=z;event(enemies[e],z?(heavy?'全体強打':'打撃'):'回避',h.name,z)
+}continue}
+let h=u[i];if(!h.h)continue
+let a=stat(h),v=alive(u).sort((a,b)=>a.h/hp(a)-b.h/hp(b))[0],j=h.cmd==4?h.sub:h.j
+if(tr(h,3))h.proc++
+if(h.guard){log(h.name+' は防御');continue}
+if(!h.cmd&&mod==5&&h.sub>=0)j=h.sub
+let cost=(j==4?6:4)-(tr(h,4)?2:0),use=j>=0&&h.p>=cost&&h.cmd!=1&&mod!=4&&(h.cmd|| (j==5?v.h<hp(v)*.68:e>0&&(j!=3||!q.weak)))
+if(use){h.p-=cost;h.used+=cost;if(tr(h,4))h.proc++}
+let prof=use?h.prof[j]:h.prof[h.j]
+if(use&&j==5){let z=Math.min(hp(v)-v.h,Math.round(9+a[5]+prof/5));v.h+=z;h.cure+=z;event(h.name,'治癒',v.name,z);continue}
+if(use&&j==0)h.guard=true
+let magic=use&&[3,4].includes(j),hit=magic||r(i,1)<cap(.78+(a[2]-e*2)/90,.55,.99),crit=r(i,2)<Math.min(.4,a[6]/110),bonus=tr(h,0)&&e>=3?1.4:tr(h,1)&&h.h<=hp(h)*.45?1.6:tr(h,2)&&!magic?1.18:1
+let z=Math.max(1,Math.round(Math.max(1,(magic?a[4]*.85+4+h.w+prof*.1:powerAtk(h,prof))-e)*(use?[1.15,1.7,1.15,1,2,1][j]:1)*(.85+.3*r(i,3))*bonus*(crit?1.65:1)*(q.weak?1.25:1)))
+h.atk++;if(!hit)z=0;else{h.hits++;if(crit)h.crit++;if(bonus>1)h.proc++;if(use&&j==3)q.weak=3;if(use&&j==2)q.poison=3}
+z=Math.min(q.h,z);h.dmg+=z;q.h-=z;event(h.name,!hit?'失敗':(crit?'会心 ':'')+(use?skills[j]:'攻撃'),enemies[e],z)
+}
+if(q.weak)q.weak--
+if(q.poison&&q.h&&alive(u).length){q.poison--;let z=Math.min(6,q.h);q.h-=z;event('毒','継続',enemies[e],z)}
+q.end=!q.h?'勝利':!alive(u).length?'全滅':t>=40?'時間切れ':''
+}
+function run(q){while(!q.end)turn(q);return q}
+const maps=[['#######','#..#..#','#.##.##','#.....#','###.#.#','#...#.#','#######'],['#######','#...#.#','###.#.#','#.....#','#.###.#','#...#.#','#######'],['#######','#.#...#','#.#.#.#','#...#.#','#.###.#','#...#.#','#######']],pos=()=>g.f+'-'+g.x+'-'+g.y,spot=(x,y)=>maps[g.f-1][y][x]=='#'?'#':x==5&&y==5?'門':x==5&&y==1?'秘':x==1&&y==5?'箱':x==1&&y==1?'宿':(x+y)%3==1?'敵':'·'
+function settle(q){let old=g.team.map(h=>[h.lv,h.known]),gold=g.gold,bank=g.bank
+g.history.unshift([q.s,enemies[q.e],q.f,q.end,q.t,sum(q.u.map(h=>h.taken)),sum(q.u.map(h=>h.used))]);g.history.length=Math.min(g.history.length,150)
+q.u.forEach((v,i)=>{let h=g.team[i];h.h=v.h;h.p=v.p;if(v.proc&&!h.known&&q.s%3==0){h.known=true;say(h.name+' の特性判明　'+traits[h.trait])}
+if(q.end!='勝利')return
+h.xp+=12+q.e*7
+while(h.lv<99&&h.xp>=h.lv*20){h.xp-=h.lv*20;h.lv++;say(h.name+' が Lv.'+h.lv+' に成長')}
+for(let j of [h.j,h.sub])if(j>=0)h.prof[j]=Math.min(100,h.prof[j]+eff(h,j)*(j==h.j?.04:.02))
+})
+g.last=q;g.fight=null;say(enemies[q.e]+'　'+q.end+' / '+q.t+'T')
+if(q.end=='勝利'){g.done[pos()]=1;g.gold+=10*q.f;if(q.e==4){g.clear=1;say('◆ 灰鐘は沈黙した。簡易探索を解放！')}if(q.e==3){g.bank+=2;say('隠し番人の遺物を2個入手')}}
+else if(q.end=='全滅')lose();else home()
+g.results.push(summary(q,old,g.gold-gold,g.bank-bank));g.show=true
+}
+function lose(){g.down='地下'+g.f+'階 ('+g.x+','+g.y+')';say('救助待ち。期限なし・装備保持')}
+function home(){g.f=g.x=g.y=1;g.team.forEach(heal);g.done={};say('宿で全回復。敵と宝箱が復活')}
+function rescue(){g.gold=Math.floor(g.gold/2);g.down=null;home();draw()}
+function start(e,auto){if(!auto||!g.results)g.results=[];g.fight=fight(team(),e,g.f,++g.seed);g.origin=copy(g.fight);if(auto)settle(run(g.fight))}
+function step(dx,dy,auto=false){
+let x=g.x+dx,y=g.y+dy,c=spot(x,y);if(c=='#')return
+g.x=x;g.y=y;g.seen[pos()]=1
+if(!g.done[pos()]){
+if(c=='敵')start(g.f-1,auto)
+if(c=='門')start(g.f==3?4:g.f,auto)
+if(c=='箱')say('錠の奥に細い針が光る。')
+if(c=='秘')say('暗闇の奥で鎖が鳴った。挑むなら調査を。')
+}if(!auto)draw()
+}
+function skip(all=false){g.results=[];g.show=false;let before=g.gold
+do{
+if(all&&g.x==5&&g.y==5&&g.done[pos()]&&g.f<3){g.f++;g.x=g.y=1}
+let a=[[g.x,g.y,[]]],seen=new Set()
+while(a.length){let [x,y,path]=a.shift(),k=x+','+y;if(seen.has(k))continue;seen.add(k)
+if(x==5&&y==5){for(let [u,v] of path){step(u,v,true);if(g.down||g.x==1&&g.y==1)break}break}
+for(let [u,v] of [[0,1],[1,0],[-1,0],[0,-1]])if(spot(x+u,y+v)!='#')a.push([x+u,y+v,[...path,[u,v]]])}
+}while(all&&!g.down&&g.f<3&&g.x==5&&g.y==5)
+say('自動探索終了　獲得 '+(g.gold-before)+' G');draw();globalThis.scrollTo?.(0,0)}
+function chest(safe){g.done[pos()]=1;if(safe&&pick(100)<(team().some(h=>h.j==2||h.sub==2)?90:65)||!safe&&pick(2)){g.bank++;say('未鑑定の遺物を入手')}else{team().forEach(h=>h.h=Math.max(0,h.h-10));say('毒針！ 全員に10ダメージ');if(!alive(team()).length)lose()}draw()}
+function prepare(){
+ if(!g.bag)g.bag={w:[3,2,1],d:[2,1,1]}
+ g.team.forEach((h,i)=>h.back??=i>=2)
+}
+const rear=h=>h.back??names.indexOf(h.name)>=2
+function powerAtk(h,prof=h.prof[h.j]){return (stat(h)[0]*.85+4+h.w+prof*.1)*[1.25,1.15,1,.85,.7,.85][h.j]*(rear(h)?.65:1)}
+const armor=h=>h.d+stat(h)[1]*.22+(h.j==0?3:0)
+function item(k,v){return v?(k=='w'?'剣':'鎧')+' ＋'+v:'なし'}
+function equip(k,n){let h=g.team[idx],a=g.bag[k];if(!n)return;let v=n==1?0:a.splice(n-2,1)[0];if(h[k])a.push(h[k]);h[k]=v;draw()}
+function gear(i){let h=g.team[i],k=pick(2)?'w':'d',v=g.f+1+pick(6);g.bank--;let old=h[k];if(v>old){if(old)g.bag[k].push(old);h[k]=v}else g.bag[k].push(v)
+g.notice=h.name+' 鑑定　'+item(k,v)+(v>old?' を装備':' を倉庫へ');say(g.notice);draw()}
+function line(h){return (rear(h)?'後列':'前列')+'　攻 '+powerAtk(h).toFixed(1)+'　防 '+armor(h).toFixed(1)}
+function outfitter(h,lock){
+return '<p><b>'+line(h)+'</b></p><div class=grid>'+['w','d'].map(k=>'<label>'+(k=='w'?'武器':'防具')+'　'+item(k,h[k])+(lock?'':select(['装備変更','外す',...g.bag[k].map(v=>item(k,v))],0,"equip('"+k+"',+this.value)"))+'</label>').join('')+'</div>'+(lock?'':B(rear(h)?'前列に移動':'後列に移動','moveRow()')+' <small>共有倉庫から選択</small>')+'<details><summary>攻撃・防御と隊列の効果</summary>攻は通常打撃の基準値。筋力・武器・主職熟練・職補正（'+Math.round([125,115,100,85,70,85][h.j])+'%）と隊列を反映。敵の硬さ、乱数、会心、特性で実ダメージは変動。防は被ダメージから引く値。<p>後列の打撃は65%、魔法・治癒は等倍。前列生存中、後列への単体攻撃は防御計算後に75%。全体強打は軽減対象外。</p></details>'+(g.notice?'<i>'+g.notice+'</i>':'')}
+function moveRow(){let h=g.team[idx];if(idx<g.size&&!rear(h)&&team().filter(v=>!rear(v)).length==1)return alert('前列を1人以上残してください');h.back=!h.back;draw()}
+function party(a){return a.map((h,i)=>'<div class=hero>'+B(h.name+' '+h.lv+'<br><small>'+line(h).replaceAll('　',' ')+'</small>','idx='+i+';tab=1;draw()')+'<div>HP '+h.h+'/'+hp(h)+'<progress value='+h.h+' max='+hp(h)+'></progress></div><div>MP '+h.p+'/'+mp(h)+'<progress value='+h.p+' max='+mp(h)+'></progress></div></div>').join('')}
+function story(q){
+let last='',s=''
+for(let x of q.log.slice().reverse()){
+let [t,line]=x.split('　')
+if(t!=last){last=t;s+='<b>'+t+' ─────</b>'}
+s+='<p style="margin:3px 0;color:'+(x.includes('回復')?'#88e8cb':x.includes('会心')?'#ffcd77':enemies.some(e=>x.startsWith(t+'　'+e))?'#ffac97':'#e6edef')+'">'+(line||x)+'</p>'}
+return s?'<section class=story>'+s+'</section>':''
+}
+function summary(q,old=[],gold=0,loot=0){
+let notes=[]
+old.forEach(([lv,known],i)=>{let h=g.team[i];if(h.lv>lv)notes.push(h.name+'　Lv.'+lv+' → '+h.lv);if(!known&&h.known)notes.push(h.name+'　特性判明「'+traits[h.trait]+'」')})
+if(loot)notes.push('未鑑定の遺物 ×'+loot)
+if(q.e==4&&q.end=='勝利')notes.push('灰鐘は沈黙した。簡易探索を解放！')
+return {title:'地下'+q.f+'階　'+enemies[q.e],end:q.end,t:q.t,log:q.log,notes,gold,xp:q.end=='勝利'?12+q.e*7:0,rows:q.u.map(h=>[h.name,h.dmg,h.taken,h.cure,h.used,h.h||'不能'])}
+}
+function retreat(){let q=g.fight;q.end='撤退';g.results=[summary(q)];g.show=true;g.fight=null;home();draw();scrollTo(0,0)}
+function resultsPage(){
+let a=g.results,r=a.at(-1),many=a.length>1
+let s='<div class=row><h1>'+(many?'遠征結果　'+a.length+'戦':r.end+'！')+'</h1><small>戦闘結果</small></div>'
+if(many)s+='<i>'+a.filter(v=>v.end=='勝利').length+'勝　合計 '+sum(a.map(v=>v.xp))+' EXP／人　'+sum(a.map(v=>v.gold))+' G</i>'
+s+=a.map((v,k)=>{
+let body='<section><div class=row><b>'+v.title+'</b>'+v.end+' ・ '+v.t+'T</div><h2>＋'+v.xp+' EXP／人　＋'+v.gold+' G</h2><i>'+v.notes.join('<br>')+'</i><p>'+(v.log[0]||'戦闘開始前に撤退')+'</p></section><h2>戦闘経過</h2>'+story(v)+'<section>'+table(['名前','与ダメ','被害','回復','消費MP','残HP'],v.rows)+'</section>'
+return many?'<details '+(k===a.length-1?'open':'')+'><summary>'+(k+1)+'　'+v.title+'　'+v.end+'</summary>'+body+'</details>':body
+}).join('')
+return s+'<div class=row style="position:sticky;bottom:6px;padding:5px;background:#0a1219">'+B(g.down?'救助へ':'戻る・続ける','g.show=false;draw();scrollTo(0,0)','on')+'</div>'
+}
+function battle(auto){let q=g.fight;auto?run(q):turn(q);if(q.end){g.results=[];settle(q)}draw();globalThis.scrollTo?.(0,0)}
+function dungeon(){let q=g.fight,c=spot(g.x,g.y),s='<div class=row><h1>灰鐘の迷宮</h1><b>B'+g.f+'F　'+g.gold+' G</b></div>'
+if(g.show&&g.results?.length)return resultsPage();if(g.down)return s+'<section><h2>全滅　救助待ち</h2>'+g.down+'<p>救助費は所持金の半額。無一文でも救助可能。</p>'+B('救助を依頼','rescue()','on')+'</section>'
+if(q)return s+'<section><h2>'+enemies[q.e]+'　'+q.h+' / '+q.max+'</h2>'+bar(100*q.h/q.max)+'第'+(q.t+1)+'ターン　<b>'+(q.e>=2&&q.t%3==2?'全体強打の構え！':'')+'</b>'+q.u.map((h,i)=>'<div class=row><small>'+h.name+' HP'+h.h+' MP'+h.p+'<br>'+line(h)+'</small>'+(h.h?select(['任せる','攻撃',skills[h.j],'防御',h.sub<0?'副職なし':skills[h.sub]],h.cmd,'g.fight.u['+i+'].cmd=+this.value;save()'):'戦闘不能')+'</div>').join('')+'<div class=grid>'+B('1ターン実行','battle(false)','on')+B('決着まで自動','battle(true)')+B('撤退・帰還','retreat()')+'</div></section>'+story(q)
+let cells=''
+for(let y=0;y<7;y++)for(let x=0;x<7;x++){let k=g.f+'-'+x+'-'+y,v=spot(x,y),me=x==g.x&&y==g.y,vis=me||g.seen[k]||Math.abs(x-g.x)+Math.abs(y-g.y)<=1
+cells+='<span class="'+(me?'me':vis&&v=='#'?'wall':'')+'">'+(me?'◆':!vis?'':v=='#'?'':g.done[k]&&v!='門'?'·':v)+'</span>'}
+s+='<section><small>'+['石畳に、乾ききらない黒い足跡が続く。','天井の鎖が、風もないのに揺れている。','鼓動に合わせて、地の底で鐘が鳴る。'][g.f-1]+'</small><div class=row style="margin:10px 0"><div class=map>'+cells+'</div><div class=pad><span></span>'+B('↑','step(0,-1)')+'<span></span>'+B('←','step(-1,0)')+B('↓','step(0,1)')+B('→','step(1,0)')+'</div></div><small>◆ 現在地　門 階段　秘 強敵　箱 遺物</small><div class=grid>'
+if(c=='秘'&&!g.done[pos()])s+=B('鎖を調べる','start(3,false);draw()','on')
+if(c=='箱'&&!g.done[pos()])s+=B('罠解除を試す','chest(true)','on')+B('そのまま開く','chest(false)')
+if(c=='門'&&g.done[pos()])s+=g.f<3?B('次の階へ','g.f++;g.x=g.y=1;draw()','on'):'<b>迷宮踏破</b>'
+else s+=B('この階を自動突破','skip()','on')
+s+=B('宿へ帰還・回復','home();draw()')+(g.clear?B('全階を簡易探索','skip(true)'):'')+'</div><small>自動は門へ最短移動。右上の強敵・左下の箱は手動で探索。</small></section><section>'+party(team())+(g.bank?'<b>未鑑定 '+g.bank+' 個</b>　冒険者画面で鑑定':'')+'</section>'+logs(g.log)
+if(g.results?.length)s+=B('直近の戦闘結果','g.show=true;draw();scrollTo(0,0)');else if(g.last)s+='<details><summary>前戦の詳細</summary>'+logs(g.last.log)+'</details>';return s}
+function logs(a){return '<section class=log>'+a.map(x=>'<p>'+x+'</p>').join('')+'</section>'}
+function member(){let h=g.team[idx],lock=g.fight||g.down||g.x!=1||g.y!=1||g.f!=1
+return '<h1>冒険者手帳</h1>'+select(g.team.map((h,i)=>h.name+'　'+jobs[h.j]+(i>=g.size?'（控え）':'')),idx,'idx=+this.value;dice=null;draw()')+'<section><h2>'+h.name+'　Lv.'+h.lv+'</h2>経験 '+h.xp+' / '+h.lv*20+outfitter(h,lock)+table(['能力',...stats],[['初期',...h.base],['現在',...stat(h)],...(dice?[['候補',...dice]]:[])])+'<p>特性　'+(h.known?traits[h.trait]:'未判明')+'</p>'+(lock?'編成は帰還後に変更できます':('<div class=grid><label>主職'+select(jobs,h.j,'changeJob(+this.value)')+'</label><label>副職 '+(h.lv>=3?select(['なし',...jobs],h.sub+1,'setSub(+this.value-1)'):'Lv.3解放')+'</label></div>'+(h.lv==1&&!h.xp?B('初期値を振る','dice=seq(7).map(()=>8+pick(10));draw()')+(dice?B('候補に決定','g.team[idx].base=dice;heal(g.team[idx]);dice=null;draw()','on'):''):'')+(g.bank?B('鑑定・良品を装備','gear(idx)'):'')+'<p>前から出撃する人数 '+select([4,5,6],g.size-4,'g.size=4+Number(this.value);if(team().every(rear))g.team[0].back=false;draw()')+'</p>'))+'</section>'+table(['職業','技','熟練'],jobs.map((j,i)=>[j,skills[i],h.prof[i].toFixed(1)]))+'<section>盾撃は攻撃後に防御。毒刃は継続ダメージ、看破は後続の与ダメージ増加。治癒は生存者のうちHP割合が最低の仲間が対象。<p>勝利時に主職と副職が成長。隣接系統の修行歴が習得を助けます。転職しても熟練度は維持。</p></section>'}
+function changeJob(j){let h=g.team[idx];h.j=j;if(h.sub==j)h.sub=-1;heal(h);draw()}
+function setSub(j){let h=g.team[idx];h.sub=j==h.j?-1:j;draw()}
+function growth(){let d=[['名前','Lv',...stats]];for(let h of g.team)for(let lv=1;lv<=99;lv++)d.push([h.name,lv,...stat({...h,lv})]);csv(d,'growth')}
+function editB(){return '<details><summary>B 個人設定 ｜ B の変更で個人設定を選択</summary><div class=grid>'+[names,['現状',...jobs],['現状',...traits],seq(11),seq(11)].map((a,i)=>'<label>'+['対象','主職','特性','武器加算','防具加算'][i]+select(a,custom[i],'custom['+i+']=+this.value')+'</label>').join('')+'</div>試験内だけ変更。副職・熟練度はそのまま。</details>'}
+function lab(){let h=g.team[idx];return '<h1>戦闘分析室</h1><small>本編の進行に影響しない独立試験。各条件で同じ連番の乱数を使用。</small><section><div class=grid>'+[['敵',enemies],['階層',['1階','2階','3階']],['試行数'],['開始シード'],['B の変更',mods],['人数',[4,5,6].map(i=>i+'人')],['固定Lv（0で現状）']].map(([l,a],i)=>'<label>'+l+(a?select(a,conf[i]-(i==5?4:0),'conf['+i+']=+this.value+'+(i==5?4:0)):('<input type=number value="'+conf[i]+'" onchange="conf['+i+']=+this.value">'))+'</label>').join('')+'</div>'+editB()+'<small>先頭から4〜6人・全快で開始。A は作戦任せ。各試験1〜500戦。Lv固定でも熟練と装備は維持。</small><div class=grid>'+B('A/B 試験開始','test()','on')+B('前戦を自動再演','replay()')+'</div></section><details><summary>ネタバレ ｜ 才能・特性と習得効率</summary>'+table(['名前',...stats,'特性'],g.team.map(h=>[h.name,...h.tal,traits[h.trait]]))+'<small>成長係数1〜4。大物喰いは強敵に1.4倍、窮地の剣はHP45%以下で1.6倍、剛腕は物理1.18倍、早駆けは速度＋6、魔力節約はMP−2、鉄壁は被害23%減。</small>'+table(['先天系統',...jobs.map(j=>j[0])],g.team.map(h=>[h.name+'・'+jobs[h.aff],...seq(6).map(j=>eff(h,j))]))+B('全員のLv1～99成長CSV','growth()')+'<small>職業別の熟練獲得率（％）</small></details><div id=results>'+report+'</div>'}
+function replay(){if(!g.origin)return alert('戦闘履歴なし');let q=run(copy(g.origin));$('results').innerHTML='<h2>開始状態からオートで再戦</h2>'+q.end+'　'+q.t+'T　シード '+q.s+logs(q.log)}
+function test(){
+let [e,f,N,S,M,L,V]=conf
+if(!conf.every(Number.isSafeInteger)||N<1||N>500||L<4||L>6||V<0||V>99||S<0||S>1e8)return alert('人数4〜6、試行1〜500、Lv0〜99、シード0〜1億の整数で指定')
+if(M==7&&custom[0]>=L)return alert('対象が控えです');let a=copy(g.team.slice(0,L));a.forEach(h=>{if(V)h.lv=V;heal(h)})
+let title=enemies[e]+' B'+(f+1)+'F / '+L+'人 / Lv.'+a.map(h=>h.lv).join('・')+' / '+N+'戦 / seed '+S+'<p>B　'+mods[M]+(M==7?' '+names[custom[0]]+' '+(jobs[custom[1]-1]||'元の職')+' '+(traits[custom[2]-1]||'元の特性')+' 武器+'+custom[3]+' 防具+'+custom[4]:'')+'</p>'
+data=[['群','変更','敵','階','seed','結果','ターン','敵残HP','名前','Lv','主職','副職','武器','防具','特性','発動回数','攻撃','命中','会心','与ダメ','被ダメ','回復','消費MP','残HP','残MP',...stats,...jobs,"隊列","打撃攻撃力","防御力"]]
+trace=[['群','seed','ターン','名前','行動','対象','値','敵残HP','隊残HP','隊残MP']]
+let wins=[],out=''
+for(let b of [0,1]){
+let results=[],row=a.map(()=>Array(9).fill(0))
+for(let k=0;k<N;k++){
+let q=run(fight(a,e,f+1,S+k,b?M:0));results.push([+(q.end=='勝利'),q.t,sum(q.u.map(h=>h.taken)),sum(q.u.map(h=>h.used)),L-alive(q.u).length,+(q.end=='時間切れ')])
+q.u.forEach((h,i)=>{let w=[h.atk,h.hits,h.crit,h.dmg,h.taken,h.cure,h.used,h.proc,+!h.h];w.forEach((x,j)=>row[i][j]+=x);data.push(['AB'[b],mods[q.mod],enemies[e],q.f,q.s,q.end,q.t,q.h,h.name,h.lv,jobs[h.j],jobs[h.sub]||'なし',h.w,h.d,traits[h.trait],h.proc,...w.slice(0,7),h.h,h.p,...stat(h),...h.prof,rear(h)?"後列":"前列",powerAtk(h).toFixed(1),armor(h).toFixed(1)])})
+if(!k){q.events.forEach(x=>trace.push(['AB'[b],S,...x]))}
+}
+let avg=i=>mean(results.map(r=>r[i])),ts=results.map(r=>r[1]).sort((a,b)=>a-b);wins.push(results.map(r=>r[0]))
+out+='<section><h2>'+['A　基準','B　変更'][b]+'　'+(100*avg(0)).toFixed(1)+'%</h2>'+bar(100*avg(0))+table(['平均T','P90 T','被害','MP消費','倒れた人数'],[[avg(1).toFixed(1),ts[Math.ceil(.9*N)-1],...([2,3,4].map(i=>avg(i).toFixed(1)))]])+table(['個人平均','命中%','与ダメ','被害','回復','発動'],row.map((w,i)=>[a[i].name,w[0]?Math.round(100*w[1]/w[0]):'—',...[3,4,5,7].map(j=>(w[j]/N).toFixed(1))]))+'<small>時間切れ '+Math.round(avg(5)*N)+'件（40T）。発動は特性適用回数。毒の継続分は個人与ダメ外。</small></section>'}
+let plus=wins[0].filter((x,i)=>!x&&wins[1][i]).length,minus=wins[0].filter((x,i)=>x&&!wins[1][i]).length
+report='<section>'+title+'<h2>勝率差 '+((plus-minus)*100/N).toFixed(1)+' pt</h2>Bだけ勝利 '+plus+' ／ Aだけ勝利 '+minus+'<div class=grid>'+B('全戦・個人CSV','csv(data,"battles")')+B('初戦行動CSV','csv(trace,"actions")')+'</div><small>直近の実行結果。再読込前に保存してください。</small></section>'+out+'<details><summary>初戦の行動順とダメージ</summary>'+table(['群','T','行動者','行動','値'],trace.slice(1).map(x=>[x[0],x[2],x[3],x[4],x[6]]))+'</details>'
+$('results').innerHTML=report
+}
+function download(t,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function csv(d,k){download('\ufeff'+d.map(r=>r.join(',')).join('\r\n'),k+'.csv','text/csv;charset=utf-8')}
+function records(){return '<h1>遠征記録</h1><section>V001.3　直近150戦。自動保存はブラウザ・ファイルの場所に依存します。<div class=grid>'+B('戦績CSV','csv([head,...g.history],"history")')+B('保存JSON','download(JSON.stringify(g),"guild001.json","application/json")')+'</div><label>同版の自分のJSONから復元<input type=file accept=".json" onchange="loadSave(this)"></label><p>'+B('別の初期パーティで開始','reset()')+'</p></section>'+table(head,g.history)}
+let head=['種','敵','階','結果','T','被害','MP']
+function reset(){if(confirm('今の記録を初期化しますか？')){g=init();tab=0;report='';draw()}}
+async function loadSave(el){let old=g;try{let t=await el.files[0].text();if(/[<>&]/.test(t))throw 0;let v=JSON.parse(t);if(v.team.length!=6||!v.team.every((h,i)=>h.name===names[i]&&h.base.length==7&&h.prof.length==6)||!Array.isArray(v.history)||!Array.isArray(v.log)||![4,5,6].includes(v.size))throw 0
+if(confirm('現在のデータを置き換えますか？')){g=v;tab=0;report='';draw()}}catch{g=old;alert('読込失敗。V001.3の保存ファイルをご確認ください');draw()}}
+function draw(){prepare();if(tab!=1)dice=null;$('n').innerHTML=modes.map((x,i)=>B(x,'tab='+i+';draw()',tab==i?'on':'')).join('');$('m').innerHTML=[dungeon,member,lab,records][tab]();if(typeof document.querySelectorAll=='function')document.querySelectorAll('.story').forEach(el=>el.scrollTop=el.scrollHeight);save()}
+draw()
+</script></html>
