@@ -1,4 +1,4 @@
-const base=self.registration.scope, prefix='ashbell:'+base+':',version=prefix+'001.2';
+const base=self.registration.scope, prefix='ashbell:'+base+':',version=prefix+'001.3';
 const files=['index.html','manifest.webmanifest','icon192.png','icon512.png','maskable.png'].map(x=>new URL(x,base).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(version);
